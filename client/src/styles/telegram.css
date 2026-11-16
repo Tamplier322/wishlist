@@ -1,0 +1,24 @@
+html.tg-app {
+  --tg-safe-top: env(safe-area-inset-top, 0px);
+  --tg-safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html.tg-app body {
+  overscroll-behavior-y: none;
+}
+
+html.tg-app .header {
+  padding-top: var(--tg-safe-top);
+}
+
+html.tg-app .header-inner {
+  min-height: 56px;
+}
+
+html.tg-app .scroll-top {
+  bottom: calc(84px + var(--tg-safe-bottom));
+}
+
+html.tg-app .modal-overlay {
+  padding-bottom: var(--tg-safe-bottom);
+}
