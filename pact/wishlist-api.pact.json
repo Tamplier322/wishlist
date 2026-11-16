@@ -1,0 +1,238 @@
+{
+  "consumer": { "name": "wishlist-client" },
+  "provider": { "name": "wishlist-api" },
+  "metadata": {
+    "pactSpecification": { "version": "3.0.0" },
+    "pactJVM": { "version": "not-applicable" }
+  },
+  "interactions": [
+    {
+      "description": "GET /api/auth/me возвращает профиль пользователя",
+      "metadata": { "contract": "user" },
+      "providerState": "пользователь авторизован",
+      "request": { "method": "GET", "path": "/api/auth/me" },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "u_1",
+          "username": "anya",
+          "avatarColor": "#c9762e",
+          "avatarImage": null,
+          "displayName": "Аня",
+          "email": "anya@example.com",
+          "hasPassword": true,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "description": "POST /api/auth/login возвращает пару токенов",
+      "metadata": { "contract": "authResult" },
+      "providerState": "существует пользователь с паролем",
+      "request": { "method": "POST", "path": "/api/auth/login" },
+      "response": {
+        "status": 200,
+        "body": {
+          "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9",
+          "user": {
+            "id": "u_1",
+            "username": "anya",
+            "avatarColor": "#c9762e",
+            "email": "anya@example.com",
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          }
+        }
+      }
+    },
+    {
+      "description": "GET /api/wishlists/:id возвращает вишлист",
+      "metadata": { "contract": "wishlist" },
+      "request": { "method": "GET", "path": "/api/wishlists/wl_1" },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "wl_1",
+          "ownerId": "u_1",
+          "name": "День рождения",
+          "description": "Хочу всё",
+          "isShared": false,
+          "shareSlug": null,
+          "inviteCode": null,
+          "deadline": null,
+          "surpriseMode": false,
+          "visibility": "private",
+          "theme": null,
+          "workspaceId": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "description": "GET /api/wishlists/:id/items возвращает желание",
+      "metadata": { "contract": "wishItem" },
+      "request": { "method": "GET", "path": "/api/wishlists/wl_1/items" },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "item_1",
+          "wishlistId": "wl_1",
+          "authorId": "u_1",
+          "authorName": "Аня",
+          "authorColor": "#c9762e",
+          "categoryId": null,
+          "title": "Наушники",
+          "description": "",
+          "link": "",
+          "imageUrl": "",
+          "price": 100,
+          "currency": "USD",
+          "priority": "medium",
+          "kind": "tech",
+          "status": "wanted",
+          "reservedBy": null,
+          "reservedByName": null,
+          "reservedByColor": null,
+          "reservedUntil": null,
+          "purchasedBy": null,
+          "purchasedByName": null,
+          "purchasedByColor": null,
+          "purchasedAt": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "description": "GET /api/wishlists/:id/content возвращает полный контент списка",
+      "metadata": { "contract": "wishlistContent" },
+      "request": { "method": "GET", "path": "/api/wishlists/wl_1/content" },
+      "response": {
+        "status": 200,
+        "body": {
+          "wishlist": {
+            "id": "wl_1",
+            "ownerId": "u_1",
+            "name": "День рождения",
+            "description": "Хочу всё",
+            "isShared": false,
+            "shareSlug": null,
+            "inviteCode": null,
+            "deadline": null,
+            "surpriseMode": false,
+            "visibility": "private",
+            "theme": null,
+            "workspaceId": null,
+            "createdAt": "2026-01-01T00:00:00.000Z"
+          },
+          "members": [],
+          "categories": [],
+          "items": []
+        }
+      }
+    },
+    {
+      "description": "GET /api/categories возвращает категорию",
+      "metadata": { "contract": "category" },
+      "request": { "method": "GET", "path": "/api/categories" },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "cat_1",
+          "ownerId": "u_1",
+          "name": "Техника",
+          "color": "#c9762e",
+          "position": 1
+        }
+      }
+    },
+    {
+      "description": "GET /api/wishlists/:id/history возвращает событие журнала",
+      "metadata": { "contract": "event" },
+      "request": { "method": "GET", "path": "/api/wishlists/wl_1/history" },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "ev_1",
+          "wishlistId": "wl_1",
+          "actorId": "u_1",
+          "actorName": "Аня",
+          "action": "item-added",
+          "targetId": "item_1",
+          "title": "Наушники",
+          "detail": null,
+          "createdAt": "2026-01-01T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "description": "GET /api/wishlists/:id/trash возвращает удалённое желание",
+      "metadata": { "contract": "trashItem" },
+      "request": { "method": "GET", "path": "/api/wishlists/wl_1/trash" },
+      "response": {
+        "status": 200,
+        "body": {
+          "id": "item_2",
+          "wishlistId": "wl_1",
+          "authorId": "u_1",
+          "authorName": "Аня",
+          "authorColor": "#c9762e",
+          "categoryId": null,
+          "title": "Плед",
+          "description": "",
+          "link": "",
+          "imageUrl": "",
+          "price": null,
+          "currency": "USD",
+          "priority": "low",
+          "kind": "other",
+          "status": "wanted",
+          "reservedBy": null,
+          "reservedByName": null,
+          "reservedByColor": null,
+          "reservedUntil": null,
+          "purchasedBy": null,
+          "purchasedByName": null,
+          "purchasedByColor": null,
+          "purchasedAt": null,
+          "createdAt": "2026-01-01T00:00:00.000Z",
+          "updatedAt": "2026-01-01T00:00:00.000Z",
+          "deletedAt": "2026-01-02T00:00:00.000Z"
+        }
+      }
+    },
+    {
+      "description": "POST /api/offers/search возвращает предложения и лучшую цену",
+      "metadata": { "contract": "offersResult" },
+      "request": { "method": "POST", "path": "/api/offers/search" },
+      "response": {
+        "status": 200,
+        "body": {
+          "query": "наушники",
+          "kind": "tech",
+          "offers": [
+            {
+              "id": "offer_1",
+              "provider": "mock",
+              "title": "Наушники",
+              "price": 100,
+              "currency": "USD",
+              "rating": 4.5,
+              "ratingSource": "mock",
+              "extra": null,
+              "imageUrl": null,
+              "url": "https://example.com/offer_1"
+            }
+          ],
+          "searchLinks": [{ "name": "Яндекс.Маркет", "url": "https://market.yandex.ru" }],
+          "providersUsed": ["mock"],
+          "bestPrice": {
+            "price": 100,
+            "currency": "USD",
+            "provider": "mock",
+            "exact": true
+          }
+        }
+      }
+    }
+  ]
+}
